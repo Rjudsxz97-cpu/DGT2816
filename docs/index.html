@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Missão Prática - Wear OS - Lucas Alves</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        h1 { margin: 0; font-size: 2rem; letter-spacing: 1px; }
+        .info-aluno {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 6px solid #3498db;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .info-aluno p { margin: 8px 0; font-size: 1.1rem; }
+        .info-aluno strong { color: #1e3c72; min-width: 120px; display: inline-block; }
+        
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #1e3c72;
+            border-bottom: 2px solid #eef2f7;
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        h2::before {
+            content: "•";
+            color: #3498db;
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        ul { padding-left: 25px; }
+        li { margin-bottom: 12px; }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #e83e8c;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        
+        .print-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .print-box {
+            background: #ffffff;
+            border: 1px solid #e1e8ed;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .print-box:hover { transform: translateY(-5px); }
+        .print-box strong { color: #2980b9; font-size: 1.1rem; display: block; margin-bottom: 10px; }
+        .print-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 8px solid #333; /* Moldura simulando o relógio */
+            margin-top: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        
+        .repo-section { text-align: center; padding: 40px; }
+        .repo-link {
+            display: inline-flex;
+            align-items: center;
+            background: #24292e;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+        .repo-link:hover { background: #444; }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Interação com Sensores de Smartphones e Wearables</h1>
+    <p>Missão Prática – Desenvolvimento para Wear OS</p>
+</header>
+
+<section>
+    <h2>1. Objetivo da Prática</h2>
+    <p>O objetivo desta missão prática foi desenvolver um aplicativo para a plataforma Wear OS, com foco na interação com sensores e recursos de áudio, voltado à comunicação e assistência de funcionários com necessidades especiais[cite: 6, 8, 352].</p>
+    <p>O aplicativo tem como finalidade identificar dinamicamente os dispositivos de saída de áudio disponíveis no sistema (alto-falante interno e dispositivos Bluetooth A2DP), permitindo a verificação do estado do áudio e a leitura de mensagens por meio de síntese de voz (TextToSpeech), promovendo acessibilidade e suporte assistivo [cite: 353, 371-373].</p>
+</section>
+
+<section>
+    <h2>2. Descrição da Implementação</h2>
+    <p>O desenvolvimento utilizou o Android Studio para configurar a Activity principal, o layout da interface e as permissões de hardware necessárias[cite: 7, 226, 251].</p>
+    <p>A interface do aplicativo foi construída de forma simples e objetiva, contendo:</p>
+    <ul>
+        <li>Um botão (<code>Button</code>) para acionamento da verificação de áudio e leitura de mensagens[cite: 250];</li>
+        <li>Uma lista (<code>ListView</code>) para exibição de logs e status do sistema em tempo real[cite: 250].</li>
+    </ul>
+    <p>Para a interação com os recursos de hardware, foi utilizado o <strong>AudioManager</strong> para identificar dispositivos através do método <code>getDevices()</code> [cite: 373, 379-380]. Além disso, implementou-se um <strong>AudioDeviceCallback</strong> para detectar mudanças dinâmicas, como a conexão de fones Bluetooth [cite: 403-406].</p>
+</section>
+
+<section>
+    <h2>3. Evidências da Implementação (Prints)</h2>
+    <div class="print-container">
+        <div class="print-box">
+            <strong>Print 1 – Aplicação em execução no Wear OS</strong>
+            <p>Demonstra o aplicativo rodando no emulador, comprovando a configuração correta da Activity e interface[cite: 9, 330].</p>
+            <img src="./img1.png" alt="Aplicação em execução no Wear OS">
+        </div>
+
+        <div class="print-box">
+            <strong>Print 2 – Detecção do estado dos dispositivos de áudio</strong>
+            <p>Exibe o status detectado (Speaker: SIM | A2DP: NÃO), validando a verificação de hardware [cite: 373, 394-398].</p>
+            <img src="./img2.png" alt="Detecção do estado dos dispositivos de áudio">
+        </div>
+
+        <div class="print-box">
+            <strong>Print 3 – Detecção dinâmica de dispositivos de áudio</strong>
+            <p>Evidencia que o aplicativo responde a eventos de conexão de hardware via Callback [cite: 405-410].</p>
+            <img src="./img3.png" alt="Detecção dinâmica de dispositivos de áudio">
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>4. Análise Crítica</h2>
+    <p>A missão possibilitou a aplicação de conceitos de interação com hardware em dispositivos vestíveis[cite: 17, 348]. Compreendeu-se a importância do monitoramento em tempo real e como a tecnologia pode ser um suporte essencial para pessoas com necessidades especiais através de interfaces assistivas como o TextToSpeech[cite: 354, 355, 442].</p>
+</section>
+
+<section class="repo-section">
+    <h2>5. Repositório Git</h2>
+    <p>O projeto completo, incluindo código-fonte e documentação, está disponível no endereço abaixo:</p>
+    <a href="https://github.com/Rjudsxz97-cpu/DGT2816" class="repo-link" target="_blank">
+        Ver Código no GitHub
+    </a>
+</section>
+
+<section>
+    <h2>6. Conclusão</h2>
+    <p>Os objetivos foram plenamente alcançados, com a criação de um app funcional capaz de interagir com sensores e recursos de áudio, validando os conceitos de acessibilidade digital[cite: 219, 440].</p>
+</section>
+
+<footer>
+    <p>Relatório Gerado para a Disciplina de Interação com Sensores de Smartphones e Wearables</p>
+</footer>
+
+</body>
+</html>
